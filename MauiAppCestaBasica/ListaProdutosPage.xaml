@@ -1,0 +1,23 @@
+﻿<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MauiAppCestaBasica.Views.ListaProdutosPage"
+             Title="Produtos">
+
+    <VerticalStackLayout Padding="20">
+
+        <Button Text="Novo Produto" 
+                Clicked="OnNovoProdutoClicked"/>
+
+        <ListView x:Name="listaProdutos"
+                  ItemSelected="OnItemSelected">
+            <ListView.ItemTemplate>
+                <DataTemplate>
+                    <TextCell Text="{Binding Nome}"
+                              Detail="{Binding Quantidade}" />
+                </DataTemplate>
+            </ListView.ItemTemplate>
+        </ListView>
+
+    </VerticalStackLayout>
+
+</ContentPage>

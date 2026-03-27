@@ -1,0 +1,9 @@
+MAUIPROGRAM.CS
+string dbPath = Path.Combine(
+            Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
+            "cestabasica.db3");
+
+APP.XAML.CS
+// Define o caminho do arquivo .db3 no dispositivo
+                string path = Path.Combine(FileSystem.AppDataDirectory, "ProdutosCestaBasica.db3");
+                _database = new SQLiteDatabaseHelper(path);

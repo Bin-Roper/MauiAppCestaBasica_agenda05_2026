@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:MauiAppCestaBasica.ViewModels"
+             xmlns:models="clr-namespace:MauiAppCestaBasica.Models"
+             x:Class="MauiAppCestaBasica.MainPage"
+             BackgroundColor="#2c3e50">
+
+    <ContentPage.BindingContext>
+        <vm:ProdutosViewModel />
+    </ContentPage.BindingContext>
+
+    <Grid RowDefinitions="Auto, Auto, Auto, *" Padding="20" RowSpacing="15">
+
+        <Label Grid.Row="0" Text="P R O D U T O S" 
+               TextColor="White" FontSize="28" FontAttributes="Bold" 
+               HorizontalOptions="Center" Margin="0,10" />
+
+        <HorizontalStackLayout Grid.Row="1" Spacing="10" HorizontalOptions="Center">
+            <Button Text="+ NOVO" Clicked="OnNovoClicked" BackgroundColor="#3498db" WidthRequest="112"/>
+            <Button Text="🔍PROCURAR" Clicked="OnProcurarClicked" BackgroundColor="#2ecc71" WidthRequest="112"/>
+            <Button Text="💾 SALVAR" Clicked="OnSalvarAlteracoesClicked" BackgroundColor="#e67e22" WidthRequest="112"/>
+        </HorizontalStackLayout>
+
+        <SearchBar Grid.Row="2" x:Name="searchBar" IsVisible="False"
+                   Placeholder="Pesquisar produto..." TextColor="White"
+                   PlaceholderColor="Silver"
+                   TextChanged="OnSearchChanged" />
+
+        <!-- ListView com ContextActions (mais estável para deslizar/pressionar) -->
+        <ListView Grid.Row="3" x:Name="listaProdutos" 
+                  IsVisible="False"
+                  SeparatorVisibility="None"
+                  HasUnevenRows="True"
+                  BackgroundColor="Transparent"
+                  ItemSelected="OnItemSelected"
+                  ItemsSource="{Binding ProdutosExibidos}">
+            <ListView.ItemTemplate>
+                <DataTemplate x:DataType="models:Produto">
+                    <ViewCell>
+                        <!-- Ações ao deslizar ou pressionar -->
+                        <ViewCell.ContextActions>
+                            <MenuItem Text="Editar" 
+                                      Clicked="OnContextEditarClicked" 
+                                      CommandParameter="{Binding .}" />
+                            <MenuItem Text="Apagar" 
+                                      IsDestructive="True" 
+                                      Clicked="OnContextApagarClicked" 
+                                      CommandParameter="{Binding .}" />
+                        </ViewCell.ContextActions>
+
+                        <Frame Margin="0,5" Padding="15" BackgroundColor="#34495e" BorderColor="Transparent" CornerRadius="10">
+                            <Grid ColumnDefinitions="*, Auto">
+                                <VerticalStackLayout Grid.Column="0" VerticalOptions="Center">
+                                    <Label Text="{Binding Descricao}" TextColor="White" FontAttributes="Bold" FontSize="18"/>
+                                    <Label Text="{Binding Quantidade, StringFormat='Qtd: {0}'}" TextColor="Silver" FontSize="14"/>
+                                    <Label Text="{Binding Preco, StringFormat='R$ {0:F2}'}" TextColor="Gold" FontSize="14"/>
+                                </VerticalStackLayout>
+                                
+                                <Label Grid.Column="1" Text="➔" TextColor="Silver" VerticalOptions="Center" FontSize="24" Margin="10,0"/>
+                            </Grid>
+                        </Frame>
+                    </ViewCell>
+                </DataTemplate>
+            </ListView.ItemTemplate>
+        </ListView>
+
+        <Label x:Name="lblAviso" Grid.Row="3" Text="Clique em Procurar para ver os itens" 
+               TextColor="Gray" HorizontalOptions="Center" VerticalOptions="Center" />
+    </Grid>
+</ContentPage>
